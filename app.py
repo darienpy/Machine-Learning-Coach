@@ -14,9 +14,25 @@ def main():
         "classification modeling project."
     )
 
+    st.subheader("How to use this app")
+
+    st.markdown(
+        "1. **Upload a dataset:** Choose a CSV file from your computer.\n"
+        "2. **Choose your target:** Select the column containing the "
+        "outcome you want to predict.\n"
+        "3. **Review the findings:** Check for missing target labels "
+        "and note the affected records."
+    )
+
+    st.subheader("1. Upload your dataset")
+
     uploaded_file = st.file_uploader(
-        "Upload a CSV file",
+        "Choose a CSV file",
         type=["csv"],
+        help=(
+            "Use a CSV with column names in the first row and "
+            "one record per row."
+        ),
     )
 
     if uploaded_file is None:
@@ -51,12 +67,19 @@ def main():
     st.subheader("Data preview")
     st.dataframe(data.head(10), use_container_width=True)
 
+    st.subheader("2. Choose your target")
+
+    st.caption(
+        "The target is the outcome you want to predict. "
+        "For the supplied customer datasets, select churned."
+    )
+
     target_column = st.selectbox(
         "Select the classification target column",
         options=list(data.columns),
     )
 
-    st.subheader("Missing target labels")
+    st.subheader("3. Review missing target labels")
     missing_mask = data[target_column].isna()
     missing_count = int(missing_mask.sum())
 
