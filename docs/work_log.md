@@ -51,3 +51,63 @@ The issue was resolved, and subsequent Git operations succeeded.
 The initial Python development environment and Streamlit application were successfully established.
 
 The next development milestone is implementing CSV upload and dataset preview functionality.
+
+---
+
+## Entry 2: First Data Review Feature and Documentation Update
+
+**Review date:** November 30, 2026
+
+**AI tools:** ChatGPT; add specific GitHub Copilot contributions if used during this feature.
+
+**Task:** Establish the first CSV-review workflow, reconcile development progress, and update documentation.
+
+### Work Completed
+
+- Added `data/sample_customers.csv` with 120 fictional customer records.
+- Implemented CSV upload and reading with pandas.
+- Added handling for common reading errors and files without data rows.
+- Displayed dataset dimensions and the first 10 records.
+- Added classification-target selection.
+- Added missing-target-label counts and record references.
+- Merged `feature/first-data-review-slice` through a pull request.
+
+The developer reported merge commit `bcd8232` and a clean working tree.
+
+### AI Assistance
+
+ChatGPT reviewed the uploaded application, dataset, README, requirements, and work log. It identified outdated documentation, suggested controlled tests, and supplied revised README content and this log entry.
+
+### Verification Evidence
+
+Developer-reported observations:
+
+- The Streamlit application launched in a browser.
+- The sample dataset loaded successfully.
+- The application displayed 120 rows and six columns.
+- `churned` could be selected as the target.
+
+Checks performed by ChatGPT on the uploaded files:
+
+- Python syntax was valid.
+- The dataset contained 120 rows and six columns.
+- All columns had zero missing values.
+- There were zero duplicate records and duplicate customer IDs.
+- The target contained 99 zeros and 21 ones.
+
+ChatGPT also created an in-memory example with missing labels for customer IDs 1005, 1040, and 1100. Reproducing the existing calculation identified three missing labels at record rows 6, 41, and 101.
+
+That calculation check was not a Streamlit browser test. The uploaded source files were unchanged.
+
+### Documentation Changes Proposed
+
+- Separate implemented features from planned work.
+- Replace the outdated CSV-upload milestone.
+- Correct the work-log reference to `docs/work_log.md`.
+- Document current limitations and distinguish reported observations from pending tests.
+
+### Next Step
+
+Create a separate missing-label fixture and answer key. Test it in the browser, then reload the clean baseline to check that old findings disappear.
+
+Record actual results before marking these tests complete. Review-time savings and issue-detection targets remain unmeasured.
