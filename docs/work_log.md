@@ -111,3 +111,32 @@ That calculation check was not a Streamlit browser test. The uploaded source fil
 Create a separate missing-label fixture and answer key. Test it in the browser, then reload the clean baseline to check that old findings disappear.
 
 Record actual results before marking these tests complete. Review-time savings and issue-detection targets remain unmeasured.
+
+---
+
+## Entry 3: Missing Target Label Testing
+
+**Date:** November 30, 2026  
+**AI tool:** ChatGPT
+
+### Task and Assistance
+
+ChatGPT provided instructions for creating a separate missing-label fixture, documenting its answer key, and testing the existing application. It also supplied documentation templates for recording results.
+
+### Work Completed
+
+- Created `data/sample_customers_missing_labels.csv`.
+- Removed the `churned` values for customers 1005, 1040, and 1100.
+- Created `docs/fixture_answer_key.md`.
+- Confirmed that the baseline dataset had no working-tree changes before committing the fixture.
+- Ran the three planned browser checks.
+
+### Observed Results
+
+The clean baseline reported zero missing labels. The fixture reported three missing labels at rows 6, 41, and 101. Reloading the baseline without restarting the application cleared the warning and reported zero missing labels.
+
+All three checks passed. Detailed evidence is recorded in `docs/test_results.md`.
+
+### Next Step
+
+Review and merge the testing pull request, then collect initial peer feedback before adding further validation features.
