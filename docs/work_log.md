@@ -206,3 +206,34 @@ I committed and pushed the corrected fixture with missing values in `monthly_spe
 I repeated all four browser checks against the corrected fixture. All passed, including the detailed counts, percentages, record references, target exclusion, and clearing of previous findings when reloading the baseline.
 
 The tested commit is recorded in `docs/test_results.md`.
+
+---
+
+## Entry 6: Exact Duplicate Record Detection
+
+**Date:** November 30, 2026  
+**AI tool:** ChatGPT
+
+### Task and Assistance
+
+ChatGPT supplied a duplicate-detection function, Streamlit integration, fixture instructions, and browser checks. It explained the difference between duplicate groups, additional copies, and all participating records.
+
+### Implementation
+
+- Created a fixture by appending exact copies of customers 1005 and 1040 to the clean baseline.
+- Added check_duplicate_records() to checks.py.
+- Compared all uploaded columns using their parsed values.
+- Displayed duplicate groups, additional copies, participating records, and record references.
+- Reported findings without automatically removing records.
+
+### Verification
+
+I completed the five browser checks recorded in docs/test_results.md.
+
+The duplicate fixture displayed two groups, two additional copies, and four participating records at rows 6, 41, 122, and 123. Existing missing-value checks remained correct, and reloading the baseline cleared the duplicate findings.
+
+**Tested implementation commit:** `2f94b96`
+
+### Documentation Follow-up
+
+The duplicate-test evidence remained uncommitted when the implementation pull request was merged. This documentation update records the previously completed browser checks. The missing-feature fixture corrections documented in Entry 5 are retained.

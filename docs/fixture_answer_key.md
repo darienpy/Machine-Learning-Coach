@@ -111,4 +111,6 @@ A generated record-position column must not be included when comparing records, 
 
 Duplicate findings require review. The application must not automatically delete records.
 
-**Execution status:** Pending implementation and browser testing.
+**Execution status:** All five browser checks passed on November 30,
+2026, using commit 2f94b96. Counts and record references matched this
+answer key. See docs/test_results.md for observed results.
