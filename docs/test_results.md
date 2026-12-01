@@ -25,7 +25,7 @@ Additional validation and failure cases remain pending.
 ## Missing Feature Values
 
 **Test date:** November 30, 2026  
-**Tested commit:** bd79eae  
+**Tested commit:** 5763565  
 **Method:** Manual testing in the local Streamlit browser interface  
 **Tester:** Darien Ho  
 **Selected target:** `churned`

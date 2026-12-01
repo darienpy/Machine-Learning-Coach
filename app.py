@@ -1,4 +1,4 @@
-from checks import check_missing_features
+from checks import check_duplicate_records, check_missing_features
 import pandas as pd
 import streamlit as st
 
@@ -136,6 +136,48 @@ def main():
         "Percentages use all records as the denominator. "
         "Missing values need review; the appropriate treatment depends "
         "on the field and modeling task. This check does not change data."
+    )
+
+    st.subheader("5. Review exact duplicate records")
+
+    duplicate_results = check_duplicate_records(data)
+
+    if duplicate_results["additional_copies"] == 0:
+        st.success("No exact duplicate records found.")
+    else:
+        st.warning(
+            "Exact duplicate records found. "
+            "Review the matching records before deciding what to do."
+        )
+
+        group_col, copy_col, record_col = st.columns(3)
+
+        group_col.metric(
+            "Duplicate groups",
+            duplicate_results["duplicate_groups"],
+        )
+
+        copy_col.metric(
+            "Additional copies",
+            duplicate_results["additional_copies"],
+        )
+
+        record_col.metric(
+            "Participating records",
+            duplicate_results["participating_records"],
+        )
+
+        st.dataframe(
+            duplicate_results["records"],
+            use_container_width=True,
+        )
+
+    st.caption(
+        "Exact duplicates match across all uploaded columns as parsed "
+        "from the CSV. Additional copies exclude the first occurrence "
+        "in each group; participating records include it. "
+        "Repeated records may be legitimate and require review. "
+        "This check does not remove any data."
     )
 
 if __name__ == "__main__":
