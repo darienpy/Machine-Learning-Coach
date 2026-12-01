@@ -140,3 +140,34 @@ All three checks passed. Detailed evidence is recorded in `docs/test_results.md`
 ### Next Step
 
 Review and merge the testing pull request, then collect initial peer feedback before adding further validation features.
+
+---
+
+## Entry 4: Peer Feedback and Interface Guidance
+
+**Date:** November 30, 2026  
+**AI tool:** ChatGPT
+
+### Feedback and Decision
+
+A peer using a Mac reported that uploading and missing-label detection worked as intended. They found the instructions generally clear but suggested brief guidance or easier navigation on the browser page.
+
+I chose to add a usage guide, numbered sections, upload help, and an explanation of target selection.
+
+### AI Assistance
+
+ChatGPT helped interpret the feedback, supplied focused Streamlit code changes, and suggested regression checks and documentation.
+
+### Verification
+
+I confirmed that the guide appeared before upload, the numbered sections appeared in order, and the upload help tooltip worked.
+
+I repeated the clean-baseline, missing-label-fixture, and baseline-reload checks. All behaved as expected.
+
+Detailed feedback and verification evidence are recorded in `docs/peer_feedback.md`.
+
+### Limitations and Next Step
+
+The peer has not retested the updated interface, and usability improvements have not been quantified.
+
+Next, complete the pull request review and continue with missing-feature-value validation.
