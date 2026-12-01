@@ -75,5 +75,40 @@ Percentages use all 120 records as the denominator and are rounded to two decima
 
 The selected target, `churned`, must be excluded from the feature-value summary. Missing feature values should be reported for review without modifying the source data.
 
-**Execution status:** Four browser checks passed on November 30, 2026.
-See docs/test_results.md for observed results and the tested commit.
+**Execution status:** All four browser checks passed after the corrected fixture was committed. Detailed counts, percentages, and record references matched this answer key. See docs/test_results.md for the test date, observed results, and tested commit.
+
+## Exact Duplicate Records Fixture
+
+**File:** `data/sample_customers_duplicate_records.csv`  
+**Selected target:** `churned`
+
+This fixture copies the clean baseline and appends exact copies of the complete records for customers 1005 and 1040.
+
+### Expected Results
+
+- Records: 122
+- Columns: 6
+- Missing target labels: 0
+- Missing feature values: 0
+- Exact duplicate groups: 2
+- Additional copies beyond the first occurrence: 2
+- Records participating in duplicate groups: 4
+
+| Customer ID | Original record row | Appended copy record row |
+|---|---:|---:|
+| 1005 | 6 | 122 |
+| 1040 | 41 | 123 |
+
+Record rows count the header as row 1.
+
+### Counting Convention
+
+An exact duplicate matches another record across all uploaded columns.
+
+This fixture has two additional copies. Including the original occurrences, four records participate in the two duplicate groups.
+
+A generated record-position column must not be included when comparing records, because each position is unique.
+
+Duplicate findings require review. The application must not automatically delete records.
+
+**Execution status:** Pending implementation and browser testing.
