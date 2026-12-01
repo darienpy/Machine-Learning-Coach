@@ -140,3 +140,59 @@ All three checks passed. Detailed evidence is recorded in `docs/test_results.md`
 ### Next Step
 
 Review and merge the testing pull request, then collect initial peer feedback before adding further validation features.
+
+---
+
+## Entry 4: Peer Feedback and Interface Guidance
+
+**Date:** November 30, 2026  
+**AI tool:** ChatGPT
+
+### Feedback and Decision
+
+A peer using a Mac reported that uploading and missing-label detection worked as intended. They found the instructions generally clear but suggested brief guidance or easier navigation on the browser page.
+
+I chose to add a usage guide, numbered sections, upload help, and an explanation of target selection.
+
+### AI Assistance
+
+ChatGPT helped interpret the feedback, supplied focused Streamlit code changes, and suggested regression checks and documentation.
+
+### Verification
+
+I confirmed that the guide appeared before upload, the numbered sections appeared in order, and the upload help tooltip worked.
+
+I repeated the clean-baseline, missing-label-fixture, and baseline-reload checks. All behaved as expected.
+
+Detailed feedback and verification evidence are recorded in `docs/peer_feedback.md`.
+
+### Limitations and Next Step
+
+The peer has not retested the updated interface, and usability improvements have not been quantified.
+
+Next, complete the pull request review and continue with missing-feature-value validation.
+
+---
+
+## Entry 5: Missing Feature Value Validation
+
+**Date:** November 30, 2026  
+**AI tool:** ChatGPT
+
+### Task and Assistance
+
+ChatGPT supplied the missing-feature check, its integration into the Streamlit interface, and a controlled fixture specification. It also provided the complete app.py layout to clarify placement inside main().
+
+### Implementation
+
+- Added check_missing_features() in checks.py.
+- Excluded the selected target from feature checks.
+- Reported affected columns, missing counts, percentages, and record references.
+- Displayed total missing cells and the number of affected records.
+- Preserved uploaded data without automatic cleaning.
+
+### Verification
+
+I tested the clean baseline, missing-feature fixture, missing-target fixture, and baseline reload in the browser. All four checks behaved as expected.
+
+Observed results and the tested commit are recorded in docs/test_results.md. Broader edge-case testing and review-time evaluation remain pending.
