@@ -42,3 +42,38 @@ Record rows count the header as row 1. These fixtures contain one record per lin
 **Execution status:** All three planned browser checks passed on
 November 30, 2026. See docs/test_results.md for observed results
 and the tested commit.
+
+## Missing Feature Values Fixture
+
+**File:** `data/sample_customers_missing_features.csv`  
+**Selected target:** `churned`
+
+This fixture copies the baseline with three feature values removed. Target labels remain unchanged.
+
+| Customer ID | Record row including header | Field with removed value |
+|---|---:|---|
+| 1005 | 6 | `monthly_spend` |
+| 1040 | 41 | `support_contacts` |
+| 1100 | 101 | `plan_type` |
+
+### Expected Results
+
+- Records: 120
+- Columns: 6
+- Missing target labels: 0
+- Feature columns containing missing values: 3
+- Missing feature cells: 3
+- Records containing missing feature values: 3
+
+| Feature | Missing count | Percentage of all records | Affected record row |
+|---|---:|---:|---:|
+| `monthly_spend` | 1 | 0.83% | 6 |
+| `support_contacts` | 1 | 0.83% | 41 |
+| `plan_type` | 1 | 0.83% | 101 |
+
+Percentages use all 120 records as the denominator and are rounded to two decimal places.
+
+The selected target, `churned`, must be excluded from the feature-value summary. Missing feature values should be reported for review without modifying the source data.
+
+**Execution status:** Four browser checks passed on November 30, 2026.
+See docs/test_results.md for observed results and the tested commit.

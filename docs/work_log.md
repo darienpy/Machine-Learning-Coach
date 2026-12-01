@@ -171,3 +171,28 @@ Detailed feedback and verification evidence are recorded in `docs/peer_feedback.
 The peer has not retested the updated interface, and usability improvements have not been quantified.
 
 Next, complete the pull request review and continue with missing-feature-value validation.
+
+---
+
+## Entry 5: Missing Feature Value Validation
+
+**Date:** November 30, 2026  
+**AI tool:** ChatGPT
+
+### Task and Assistance
+
+ChatGPT supplied the missing-feature check, its integration into the Streamlit interface, and a controlled fixture specification. It also provided the complete app.py layout to clarify placement inside main().
+
+### Implementation
+
+- Added check_missing_features() in checks.py.
+- Excluded the selected target from feature checks.
+- Reported affected columns, missing counts, percentages, and record references.
+- Displayed total missing cells and the number of affected records.
+- Preserved uploaded data without automatic cleaning.
+
+### Verification
+
+I tested the clean baseline, missing-feature fixture, missing-target fixture, and baseline reload in the browser. All four checks behaved as expected.
+
+Observed results and the tested commit are recorded in docs/test_results.md. Broader edge-case testing and review-time evaluation remain pending.
