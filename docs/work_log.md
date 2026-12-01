@@ -196,3 +196,13 @@ ChatGPT supplied the missing-feature check, its integration into the Streamlit i
 I tested the clean baseline, missing-feature fixture, missing-target fixture, and baseline reload in the browser. All four checks behaved as expected.
 
 Observed results and the tested commit are recorded in docs/test_results.md. Broader edge-case testing and review-time evaluation remain pending.
+
+### Fixture Correction and Retesting
+
+Reviewing the Git diff showed that the intended missing values had not been included in the original fixture commit. The deletions existed locally but had not been committed.
+
+I committed and pushed the corrected fixture with missing values in `monthly_spend` for customer 1005, `support_contacts` for customer 1040, and `plan_type` for customer 1100.
+
+I repeated all four browser checks against the corrected fixture. All passed, including the detailed counts, percentages, record references, target exclusion, and clearing of previous findings when reloading the baseline.
+
+The tested commit is recorded in `docs/test_results.md`.
