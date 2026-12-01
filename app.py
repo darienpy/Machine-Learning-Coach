@@ -1,3 +1,4 @@
+from checks import check_missing_features
 import pandas as pd
 import streamlit as st
 
@@ -99,6 +100,43 @@ def main():
         "This check does not change or remove any data."
     )
 
+    st.subheader("4. Review missing feature values")
+
+    if len(data.columns) == 1:
+        st.info(
+            "This dataset contains only the target column. "
+            "There are no feature columns to check."
+        )
+    else:
+        feature_findings = check_missing_features(data, target_column)
+
+        if not feature_findings:
+            st.success("No missing values found in the feature columns.")
+        else:
+            total_missing = 0
+            affected_records = set()
+
+            for finding in feature_findings:
+                total_missing += finding["Missing count"]
+                affected_records.update(finding["Record rows"])
+
+            st.warning(
+                f"Found {total_missing} missing feature value(s) "
+                f"across {len(feature_findings)} column(s), affecting "
+                f"{len(affected_records)} record(s)."
+            )
+
+            st.dataframe(
+                pd.DataFrame(feature_findings),
+                use_container_width=True,
+            )
+
+    st.caption(
+        "Feature columns are all columns other than the selected target. "
+        "Percentages use all records as the denominator. "
+        "Missing values need review; the appropriate treatment depends "
+        "on the field and modeling task. This check does not change data."
+    )
 
 if __name__ == "__main__":
     main()
