@@ -42,3 +42,34 @@ Additional validation and failure cases remain pending.
 All four checks behaved as expected according to the developer's browser observations. The checks demonstrated target exclusion and refreshed results when switching datasets.
 
 These results cover the tested inputs. They do not establish review-time savings or complete validation coverage.
+
+## Exact Duplicate Records
+
+**Test date:** November 30, 2026  
+**Tested commit:** `2f94b96`  
+**Method:** Manual testing in the local Streamlit browser interface  
+**Tester:** Darien Ho  
+**Selected target:** `churned`
+
+| Test | Input or action | Observed result | Status |
+|---|---|---|---|
+| DR01 | Upload clean baseline | No exact duplicate records | Pass |
+| DR02 | Upload duplicate-record fixture | 122 rows, six columns, two duplicate groups, two additional copies, and four participating records | Pass |
+| DR03 | Upload missing-feature fixture | No exact duplicates; existing missing-feature findings remained correct | Pass |
+| DR04 | Upload missing-target fixture | No exact duplicates; existing missing-label findings remained correct | Pass |
+| DR05 | Reload baseline without restarting | Duplicate warning, metrics, and findings table disappeared | Pass |
+
+### Detailed Findings
+
+The duplicate findings table displayed record rows 6, 41, 122, and 123.
+
+- Customer 1005 appeared at record rows 6 and 122.
+- Customer 1040 appeared at record rows 41 and 123.
+
+Record rows count the header as row 1.
+
+### Outcome
+
+All five browser checks behaved as expected according to the developer's observations. Duplicate counts and record references matched the answer key, and existing missing-value behavior remained correct.
+
+These results cover the listed fixtures. Broader boundary-case testing and review-time evaluation remain pending.
