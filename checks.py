@@ -29,3 +29,29 @@ def check_missing_features(data, target_column):
             )
 
     return findings
+
+def check_duplicate_records(data):
+    """Find records matching across all uploaded columns."""
+    duplicate_mask = data.duplicated(keep=False)
+
+    # Work with a copy for display; preserve the original dataset.
+    duplicate_records = data.loc[duplicate_mask].copy()
+
+    additional_copies = int(data.duplicated().sum())
+    duplicate_groups = len(duplicate_records.drop_duplicates())
+
+    record_rows = [
+        position + 2
+        for position, duplicate in enumerate(duplicate_mask)
+        if duplicate
+    ]
+
+    duplicate_records.index = record_rows
+    duplicate_records.index.name = "CSV record row"
+
+    return {
+        "duplicate_groups": duplicate_groups,
+        "additional_copies": additional_copies,
+        "participating_records": len(duplicate_records),
+        "records": duplicate_records,
+    }
