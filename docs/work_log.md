@@ -237,3 +237,11 @@ The duplicate fixture displayed two groups, two additional copies, and four part
 ### Documentation Follow-up
 
 The duplicate-test evidence remained uncommitted when the implementation pull request was merged. This documentation update records the previously completed browser checks. The missing-feature fixture corrections documented in Entry 5 are retained.
+
+## Entry 7: Duplicate ID Validation
+
+ChatGPT helped design a fixture with repeated customer IDs and differences in other fields. It supplied the validation function, Streamlit integration, and browser test cases.
+
+I added an optional ID-column selector and a findings table. The app reports each repeated ID, its occurrence count, and the affected CSV record rows.
+
+All four browser checks passed. The duplicate-ID fixture produced two repeated IDs and zero exact duplicate records. Selecting **Skip ID check** cleared the ID findings. Results are recorded in `docs/test_results.md`.

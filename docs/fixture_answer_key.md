@@ -130,4 +130,4 @@ The fixture has zero exact duplicate records.
 | 1005 | 6 and 122 |
 | 1040 | 41 and 123 |
 
-**Execution status:** Pending implementation and browser testing.
+**Execution status:** All four browser checks passed. The repeated-ID counts and CSV record references matched this answer key. See docs/test_results.md for the observed results and tested commit.
