@@ -114,3 +114,20 @@ Duplicate findings require review. The application must not automatically delete
 **Execution status:** All five browser checks passed on November 30,
 2026, using commit 2f94b96. Counts and record references matched this
 answer key. See docs/test_results.md for observed results.
+
+## Duplicate IDs Fixture
+
+**File:** `data/sample_customers_duplicate_ids.csv`
+**Selected target:** `churned`
+**Selected ID column:** `customer_id`
+
+Expected: 122 records, 6 columns, 2 repeated IDs, 2 extra occurrences
+beyond the first occurrence of each ID, and 4 records sharing those IDs.
+The fixture has zero exact duplicate records.
+
+| Repeated ID | CSV record rows (header is row 1) |
+|---|---|
+| 1005 | 6 and 122 |
+| 1040 | 41 and 123 |
+
+**Execution status:** Pending implementation and browser testing.
