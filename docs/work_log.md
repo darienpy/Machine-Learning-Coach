@@ -253,3 +253,9 @@ ChatGPT helped design the invalid-numeric fixture, write the validation function
 I added a selector for columns expected to contain numbers. The app reports each invalid value with its column and CSV record row. Cells already recognized as missing remain in the missing-value report.
 
 I ran all four browser checks and confirmed the results matched expectations. The findings and tested commit are recorded in `docs/test_results.md`.
+
+## Entry 9: Target Class Distribution
+
+ChatGPT helped write the pandas summary, connect it to Streamlit, and define the browser checks. I added a table that shows counts and percentages for each target class. Percentages use only rows with a target label.
+
+I verified the clean baseline, missing-target fixture, single-class input, and all-missing target input in the browser. All four checks passed. The observations and tested commit are recorded in `docs/test_results.md`.

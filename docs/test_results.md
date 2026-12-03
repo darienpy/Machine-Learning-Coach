@@ -102,3 +102,16 @@ The duplicate-ID fixture showed customer `1005` at CSV record rows 6 and 122, an
 | NV02 | Upload the invalid-numeric fixture | `unknown` in `tenure_months` at row 6, `oops` in `monthly_spend` at row 41, and `many` in `support_contacts` at row 101 | Pass |
 | NV03 | Upload the missing-feature fixture | Zero invalid numeric values. Blank cells still appeared in the missing-feature report | Pass |
 | NV04 | Clear all numeric selections after viewing findings | The numeric warning and findings table disappeared | Pass |
+
+## Target Class Distribution
+
+**Tested commit:** `98e71c1`  
+**Method:** Manual testing in the local Streamlit app  
+**Selected target:** `churned`
+
+| Test | Input | Observed result | Status |
+|---|---|---|---|
+| CD01 | Clean baseline | 99 zeros (82.50%) and 21 ones (17.50%). All 120 records were included. | Pass |
+| CD02 | Missing-target fixture | 96 zeros (82.05%) and 21 ones (17.95%). Percentages used 117 labeled records, and the three missing labels were still flagged. | Pass |
+| CD03 | Single-class CSV | The only class showed 100%, and the app displayed a single-class warning. | Pass |
+| CD04 | All-missing target CSV | The app warned that no labeled records were available and displayed no class table. | Pass |
