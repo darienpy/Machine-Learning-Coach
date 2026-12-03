@@ -149,4 +149,5 @@ rows count the header as row 1. When testing with the existing
 missing-feature fixture, expect its blank cells to appear only in the
 missing-values report.
 
-**Execution status:** Pending implementation and browser testing.
+**Execution status:** All four browser checks passed. The three flagged values and CSV record rows matched this answer key. See docs/test_results.md for observed results and the tested commit.
+
