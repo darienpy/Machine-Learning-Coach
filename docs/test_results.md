@@ -118,7 +118,7 @@ The duplicate-ID fixture showed customer `1005` at CSV record rows 6 and 122, an
 
 ## Preparation Checklist Export
 
-**Tested commit:** `22ab7b6`  
+**Tested commit:** `0318abf`  
 **Method:** Downloaded and opened each checklist from the local Streamlit app.
 
 | Test | Observed result | Status |
