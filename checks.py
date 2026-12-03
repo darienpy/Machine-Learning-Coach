@@ -55,3 +55,30 @@ def check_duplicate_records(data):
         "participating_records": len(duplicate_records),
         "records": duplicate_records,
     }
+
+def check_duplicate_ids(data, id_column):
+    """Find repeated values in the selected ID column."""
+    ids = data[id_column].reset_index(drop=True)
+    present_ids = ids.dropna()
+    repeated_ids = present_ids[present_ids.duplicated(keep=False)]
+
+    rows_by_id = {}
+    for position, identifier in repeated_ids.items():
+        rows_by_id.setdefault(identifier, []).append(position + 2)
+
+    findings = []
+    for identifier, rows in rows_by_id.items():
+        findings.append(
+            {
+                "ID": identifier,
+                "Occurrences": len(rows),
+                "CSV record rows": ", ".join(map(str, rows)),
+            }
+        )
+
+    return {
+        "findings": findings,
+        "repeated_ids": len(findings),
+        "additional_occurrences": len(repeated_ids) - len(findings),
+        "participating_records": len(repeated_ids),
+    }

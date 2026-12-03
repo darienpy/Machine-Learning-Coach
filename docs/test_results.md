@@ -73,3 +73,19 @@ Record rows count the header as row 1.
 All five browser checks behaved as expected according to the developer's observations. Duplicate counts and record references matched the answer key, and existing missing-value behavior remained correct.
 
 These results cover the listed fixtures. Broader boundary-case testing and review-time evaluation remain pending.
+
+## Duplicate ID Validation
+
+**Tested commit:** 8d22b83  
+**Method:** Manual testing in the local Streamlit app  
+**Target:** `churned`  
+**ID column:** `customer_id`
+
+| Test | Action | Observed result | Status |
+|---|---|---|---|
+| ID01 | Upload the clean baseline | No repeated IDs or exact duplicate records | Pass |
+| ID02 | Upload the duplicate-ID fixture | Two repeated IDs, two extra occurrences, four participating records, and zero exact duplicate records | Pass |
+| ID03 | Upload the exact-duplicate fixture | Two repeated IDs and two exact duplicate groups | Pass |
+| ID04 | Select **Skip ID check** | The repeated-ID warning and findings table disappeared | Pass |
+
+The duplicate-ID fixture showed customer `1005` at CSV record rows 6 and 122, and customer `1040` at rows 41 and 123.
