@@ -259,3 +259,7 @@ I ran all four browser checks and confirmed the results matched expectations. Th
 ChatGPT helped write the pandas summary, connect it to Streamlit, and define the browser checks. I added a table that shows counts and percentages for each target class. Percentages use only rows with a target label.
 
 I verified the clean baseline, missing-target fixture, single-class input, and all-missing target input in the browser. All four checks passed. The observations and tested commit are recorded in `docs/test_results.md`.
+
+## Entry 10: Preparation Checklist Export
+
+ChatGPT helped write the text report and connect it to Streamlit’s download button. The checklist uses the current dataset and column selections. During testing, I confirmed that the numeric section displayed **Skipped** when no columns were selected and listed the expected findings after I selected the numeric fields. The browser checks are recorded in `docs/test_results.md` against commit `22ab7b6`.

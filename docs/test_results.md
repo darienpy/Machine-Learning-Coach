@@ -115,3 +115,15 @@ The duplicate-ID fixture showed customer `1005` at CSV record rows 6 and 122, an
 | CD02 | Missing-target fixture | 96 zeros (82.05%) and 21 ones (17.95%). Percentages used 117 labeled records, and the three missing labels were still flagged. | Pass |
 | CD03 | Single-class CSV | The only class showed 100%, and the app displayed a single-class warning. | Pass |
 | CD04 | All-missing target CSV | The app warned that no labeled records were available and displayed no class table. | Pass |
+
+## Preparation Checklist Export
+
+**Tested commit:** `22ab7b6`  
+**Method:** Downloaded and opened each checklist from the local Streamlit app.
+
+| Test | Observed result | Status |
+|---|---|---|
+| Clean baseline | The checklist reported no data-quality findings and showed class counts of 99 and 21. | Pass |
+| Invalid-numeric fixture | The checklist listed `unknown`, `oops`, and `many` at rows 6, 41, and 101. | Pass |
+| ID and numeric selections cleared | Both checks were marked **Skipped**, and the previous numeric findings disappeared. | Pass |
+| Missing-target fixture | The checklist listed missing labels at rows 6, 41, and 101. The class summary used 117 labeled records and excluded three. | Pass |
