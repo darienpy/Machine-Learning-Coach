@@ -119,3 +119,5 @@ customer_id,tenure_months,monthly_spend,support_contacts,plan_type,churned
 1118,45,49.61,4,Standard,1
 1119,17,77.01,6,Premium,0
 1120,63,79.05,1,Premium,0
+1005,41,35.69,4,Basic,0
+1040,67,31.01,5,Basic,0
