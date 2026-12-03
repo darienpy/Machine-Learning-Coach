@@ -89,3 +89,16 @@ These results cover the listed fixtures. Broader boundary-case testing and revie
 | ID04 | Select **Skip ID check** | The repeated-ID warning and findings table disappeared | Pass |
 
 The duplicate-ID fixture showed customer `1005` at CSV record rows 6 and 122, and customer `1040` at rows 41 and 123.
+
+## Numeric Field Validation
+
+**Tested commit:** `56ec19e`  
+**Method:** Manual testing in the local Streamlit app  
+**Selected fields:** `tenure_months`, `monthly_spend`, and `support_contacts`
+
+| Test | Action | Observed result | Status |
+|---|---|---|---|
+| NV01 | Upload the clean baseline | No invalid numeric values | Pass |
+| NV02 | Upload the invalid-numeric fixture | `unknown` in `tenure_months` at row 6, `oops` in `monthly_spend` at row 41, and `many` in `support_contacts` at row 101 | Pass |
+| NV03 | Upload the missing-feature fixture | Zero invalid numeric values. Blank cells still appeared in the missing-feature report | Pass |
+| NV04 | Clear all numeric selections after viewing findings | The numeric warning and findings table disappeared | Pass |

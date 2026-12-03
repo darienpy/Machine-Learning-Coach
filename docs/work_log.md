@@ -245,3 +245,11 @@ ChatGPT helped design a fixture with repeated customer IDs and differences in ot
 I added an optional ID-column selector and a findings table. The app reports each repeated ID, its occurrence count, and the affected CSV record rows.
 
 All four browser checks passed. The duplicate-ID fixture produced two repeated IDs and zero exact duplicate records. Selecting **Skip ID check** cleared the ID findings. Results are recorded in `docs/test_results.md`.
+
+## Entry 8: Numeric Field Validation
+
+ChatGPT helped design the invalid-numeric fixture, write the validation function and Streamlit controls, and outline four browser checks.
+
+I added a selector for columns expected to contain numbers. The app reports each invalid value with its column and CSV record row. Cells already recognized as missing remain in the missing-value report.
+
+I ran all four browser checks and confirmed the results matched expectations. The findings and tested commit are recorded in `docs/test_results.md`.
