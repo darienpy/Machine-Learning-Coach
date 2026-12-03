@@ -2,6 +2,7 @@ from checks import (
     check_duplicate_ids,
     check_duplicate_records,
     check_missing_features,
+    check_invalid_numeric_values
 )
 import pandas as pd
 import streamlit as st
@@ -216,6 +217,29 @@ def main():
         st.caption(
             "This check compares the parsed ID values and skips missing IDs. "
             "Review repeated IDs against what one record represents."
+        )
+
+    st.subheader("7. Check numeric fields")
+
+    numeric_columns = st.multiselect(
+        "Select columns that should contain numbers",
+        options=list(data.columns),
+    )
+
+    if numeric_columns:
+        numeric_findings = check_invalid_numeric_values(data, numeric_columns)
+
+        if numeric_findings:
+            st.warning(
+                f"Found {len(numeric_findings)} invalid numeric value(s)."
+            )
+            st.dataframe(pd.DataFrame(numeric_findings), hide_index=True)
+        else:
+            st.success("No invalid numeric values found in the selected columns.")
+
+        st.caption(
+            "Missing values appear in the missing-values checks. "
+            "Infinite values are flagged here."
         )
 
 if __name__ == "__main__":

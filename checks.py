@@ -1,3 +1,5 @@
+import pandas as pd
+
 def check_missing_features(data, target_column):
     """Report missing values in columns other than the selected target."""
     findings = []
@@ -82,3 +84,26 @@ def check_duplicate_ids(data, id_column):
         "additional_occurrences": len(repeated_ids) - len(findings),
         "participating_records": len(repeated_ids),
     }
+
+def check_invalid_numeric_values(data, numeric_columns):
+    """Find nonnumeric or infinite values in selected columns."""
+    findings = []
+
+    for column in numeric_columns:
+        values = data[column]
+        parsed = pd.to_numeric(values.astype("string"), errors="coerce")
+
+        non_finite = parsed.isin([float("inf"), float("-inf")])
+        invalid = values.notna() & (parsed.isna() | non_finite)
+
+        for position, is_invalid in enumerate(invalid):
+            if is_invalid:
+                findings.append(
+                    {
+                        "Column": column,
+                        "Invalid value": str(values.iloc[position]),
+                        "CSV record row": position + 2,
+                    }
+                )
+
+    return findings
