@@ -1,4 +1,8 @@
-from checks import check_duplicate_records, check_missing_features
+from checks import (
+    check_duplicate_ids,
+    check_duplicate_records,
+    check_missing_features,
+)
 import pandas as pd
 import streamlit as st
 
@@ -179,6 +183,40 @@ def main():
         "Repeated records may be legitimate and require review. "
         "This check does not remove any data."
     )
+
+    st.subheader("6. Check for repeated IDs")
+
+    id_column = st.selectbox(
+        "Select an ID column to check",
+        options=[None, *data.columns],
+        format_func=lambda column: (
+            "Skip ID check" if column is None else str(column)
+        ),
+        help="Choose a column you expect to identify each record uniquely.",
+    )
+
+    if id_column is not None:
+        id_results = check_duplicate_ids(data, id_column)
+
+        if id_results["repeated_ids"] == 0:
+            st.success(f"No repeated IDs found in `{id_column}`.")
+        else:
+            st.warning(
+                f"Found {id_results['repeated_ids']} repeated ID(s) in "
+                f"`{id_column}`, with "
+                f"{id_results['additional_occurrences']} extra occurrence(s) "
+                f"across {id_results['participating_records']} records."
+            )
+
+            st.dataframe(
+                pd.DataFrame(id_results["findings"]),
+                hide_index=True,
+            )
+
+        st.caption(
+            "This check compares the parsed ID values and skips missing IDs. "
+            "Review repeated IDs against what one record represents."
+        )
 
 if __name__ == "__main__":
     main()
