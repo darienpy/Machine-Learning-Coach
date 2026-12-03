@@ -5,6 +5,7 @@ from checks import (
     check_invalid_numeric_values,
     summarize_target_classes,
 )
+from reports import build_preparation_checklist
 import pandas as pd
 import streamlit as st
 
@@ -266,6 +267,29 @@ def main():
             "Check whether smaller classes have enough examples before "
             "splitting the data."
         )
+
+    st.subheader("9. Download your preparation checklist")
+
+    checklist = build_preparation_checklist(
+        filename=uploaded_file.name,
+        shape=data.shape,
+        target_column=target_column,
+        missing_target_rows=source_rows if missing_count else [],
+        feature_findings=feature_findings if len(data.columns) > 1 else None,
+        duplicate_results=duplicate_results,
+        id_column=id_column,
+        id_results=id_results if id_column is not None else None,
+        numeric_columns=numeric_columns,
+        numeric_findings=numeric_findings if numeric_columns else [],
+        distribution=distribution,
+    )
+
+    st.download_button(
+        "Download preparation checklist",
+        data=checklist,
+        file_name="preparation_checklist.txt",
+        mime="text/plain",
+    )
 
 if __name__ == "__main__":
     main()
