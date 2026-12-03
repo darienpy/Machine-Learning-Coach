@@ -127,3 +127,22 @@ The duplicate-ID fixture showed customer `1005` at CSV record rows 6 and 122, an
 | Invalid-numeric fixture | The checklist listed `unknown`, `oops`, and `many` at rows 6, 41, and 101. | Pass |
 | ID and numeric selections cleared | Both checks were marked **Skipped**, and the previous numeric findings disappeared. | Pass |
 | Missing-target fixture | The checklist listed missing labels at rows 6, 41, and 101. The class summary used 117 labeled records and excluded three. | Pass |
+
+## Synthetic Dataset Verification
+
+**Tester:** Darien Ho  
+**Test date:** `12/3/2026`  
+**Tested commit:** `22ab7b6`  
+**Method:** Manual testing in the local Streamlit app
+
+I uploaded `evaluation_A.csv` and `evaluation_B.csv` separately. For each file, I selected `churned` as the target, `customer_id` as the ID column, and `tenure_months`, `monthly_spend`, and `support_contacts` as the numeric fields. I compared the displayed findings with the evaluation kit’s scoring key.
+
+| Dataset | Expected result | Observed result | Status |
+|---|---|---|---|
+| `evaluation_A.csv` | Findings match the 10 planted issues in the scoring key. | The app displayed the expected findings. | Pass |
+| `evaluation_B.csv` | Findings match the 10 planted issues in the scoring key. | The app displayed the expected findings. | Pass |
+
+Both datasets contained 124 fictional records and six columns. Each included missing target labels, missing feature values, invalid numeric entries, exact duplicates, and repeated IDs with differing details.
+
+These checks verified the app’s findings on both synthetic datasets. The participant comparison was deferred because no participants were available. Review-time savings, participant detection rates, and participant false alarms remain unmeasured.
+
