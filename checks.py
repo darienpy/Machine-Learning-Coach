@@ -107,3 +107,29 @@ def check_invalid_numeric_values(data, numeric_columns):
                 )
 
     return findings
+
+def summarize_target_classes(data, target_column):
+    """Summarize class counts and percentages among labeled records."""
+    target = data[target_column]
+    counts = target.value_counts(dropna=True)
+    labeled_count = int(counts.sum())
+    missing_count = int(target.isna().sum())
+
+    class_rows = []
+    for label, count in counts.items():
+        count = int(count)
+        class_rows.append(
+            {
+                "Class": str(label),
+                "Count": count,
+                "Percent of labeled records": round(
+                    count / labeled_count * 100, 2
+                ),
+            }
+        )
+
+    return {
+        "classes": class_rows,
+        "labeled_count": labeled_count,
+        "missing_count": missing_count,
+    }

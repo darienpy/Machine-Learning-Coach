@@ -2,7 +2,8 @@ from checks import (
     check_duplicate_ids,
     check_duplicate_records,
     check_missing_features,
-    check_invalid_numeric_values
+    check_invalid_numeric_values,
+    summarize_target_classes,
 )
 import pandas as pd
 import streamlit as st
@@ -240,6 +241,30 @@ def main():
         st.caption(
             "Missing values appear in the missing-values checks. "
             "Infinite values are flagged here."
+        )
+
+    st.subheader("8. Review target-class distribution")
+
+    distribution = summarize_target_classes(data, target_column)
+    class_rows = distribution["classes"]
+
+    if not class_rows:
+        st.warning(f"`{target_column}` has no labeled records to summarize.")
+    else:
+        if len(class_rows) == 1:
+            st.warning(
+                "Only one target class is present. "
+                "A standard supervised classifier needs examples "
+                "from at least two classes."
+            )
+
+        st.dataframe(pd.DataFrame(class_rows), hide_index=True)
+
+        st.caption(
+            f"Percentages use {distribution['labeled_count']} labeled records. "
+            f"{distribution['missing_count']} missing labels were excluded. "
+            "Check whether smaller classes have enough examples before "
+            "splitting the data."
         )
 
 if __name__ == "__main__":
