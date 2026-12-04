@@ -1,128 +1,94 @@
 # Machine Learning Coach
 
-A Python and Streamlit application that helps business analytics students review tabular datasets before classification modeling.
+Machine Learning Coach helps business analytics students review a CSV before building a classification model. Instead of checking each column by hand, students can identify common data problems, see which records need attention, and download a checklist to guide their preparation.
 
-## Purpose and Value
+The app runs locally in a browser using Python, pandas, and Streamlit.
 
-Machine Learning Coach identifies common data issues and explains why they need attention. Its intended benefit is faster dataset review and more consistent problem detection.
+## Setup and run
 
-The application supports preparation decisions. Passing its checks does not guarantee that a dataset is ready for modeling.
+Install Git and Python 3. Use Python 3.14 to match the verified environment. Fresh-clone setup and browser launch were verified on **macOS with Python 3.14.7** at commit `4214b82`.
 
-## Implemented Features
-
-- Upload a CSV file through a browser interface.
-- Handle common CSV-reading errors and files without data rows.
-- Display the dataset's row and column counts.
-- Preview the first 10 records.
-- Select a classification target column.
-- Identify missing target labels and report their count and record references.
-- Review uploaded data without modifying it.
-
-## Planned Features
-
-- Check missing feature values.
-- Identify duplicate records and duplicate selected IDs.
-- Validate fields the user identifies as numeric.
-- Summarize target-class distributions.
-- Provide additional explanations and preparation recommendations.
-- Export a dataset preparation checklist.
-
-## Technologies
-
-- Python — reported local version: 3.14.7
-- pandas
-- Streamlit
-- Git and GitHub
-- Visual Studio Code
-
-Tested pandas and Streamlit versions will be recorded as development continues.
-
-## Installation
-
-Clone the repository and open its folder:
+### Get the code
 
 ```bash
 git clone https://github.com/darienpy/Machine-Learning-Coach.git
 cd Machine-Learning-Coach
 ```
 
-Create and activate a virtual environment on macOS:
+### Install and launch
+
+Run the commands for your operating system from the project folder. Both sets install the dependencies from [`requirements.txt`](requirements.txt) into a project virtual environment.
+
+**Windows (PowerShell or Command Prompt)**
+
+```text
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+If `py` is unavailable, check `python --version`. If it shows the Python 3 installation you want to use, replace the first command with `python -m venv .venv`. The remaining commands use the virtual environment directly, so they also work when PowerShell blocks activation scripts.
+
+**macOS and Linux (Bash or Zsh)**
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
 python -m pip install -r requirements.txt
-```
-
-## Running the Application
-
-From the project folder, with the virtual environment activated:
-
-```bash
 python -m streamlit run app.py
 ```
 
-Open the local URL displayed in the terminal. Stop the application with Control + C.
+If the browser does not open automatically, open the local URL shown in the terminal. Press **Control+C** in the terminal to stop the app.
 
-## Sample Dataset
+## Try a sample
 
-`data/sample_customers.csv` contains 120 fictional customer records and six columns:
+1. Upload [`data/sample_customers.csv`](data/sample_customers.csv). It contains 120 fictional customer records and six columns.
+2. Select `churned` as the classification target. The distribution should show 99 records in class `0` (82.50%) and 21 in class `1` (17.50%).
+3. Select `customer_id` for the optional ID check. Under **Check numeric fields**, select `tenure_months`, `monthly_spend`, and `support_contacts`.
+4. To see an example with findings, upload [`data/sample_customers_invalid_numeric.csv`](data/sample_customers_invalid_numeric.csv) and confirm the same target and numeric selections. The app should flag `unknown` at row 6, `oops` at row 41, and `many` at row 101.
+5. Click **Download preparation checklist** and open the text file to see the same findings and follow-up actions.
 
-- `customer_id`
-- `tenure_months`
-- `monthly_spend`
-- `support_contacts`
-- `plan_type`
-- `churned`
+The sample and test fixtures use synthetic customer data. The [fixture answer key](docs/fixture_answer_key.md) describes the changes planted in the test files.
 
-For the sample workflow, select `churned` as the classification target.
+## What the app checks
 
-The supplied baseline contains no missing values, duplicate records, or duplicate customer IDs. Its target contains 99 zeros and 21 ones.
+The app shows the dataset dimensions and previews the first 10 records. The selected target, ID column, and numeric columns determine which findings appear.
 
-Keep the baseline unchanged. Separate test fixtures will contain deliberate issues with documented expected results.
+| Check | What the app shows |
+|---|---|
+| Missing target labels | A count and the affected CSV record rows |
+| Missing feature values | Counts, percentages, and affected rows for columns other than the selected target |
+| Exact duplicate records | Matching rows across all columns, with separate counts for groups, extra copies, and participating records |
+| Repeated IDs | IDs that occur more than once in the selected column, including when the other values differ |
+| Invalid numeric values | Nonnumeric or infinite values in selected numeric fields, listed by column and record row |
+| Target-class distribution | Counts and percentages among labeled records, with warnings when only one class is present or every label is missing |
 
-## Usage
+The downloadable text checklist uses the current dataset and selections. It includes findings, record references, and suggested next steps. Optional checks show as **Skipped** when no columns are selected.
 
-1. Upload a synthetic CSV.
-2. Review its dimensions and preview.
-3. Select the intended target column.
-4. Review missing-label findings and affected record references.
+## Python concepts used
 
-## Current Testing Status
+| Concept | Where it appears |
+|---|---|
+| Functions and modules | [`app.py`](app.py) uses `main()` for the interface. [`checks.py`](checks.py) contains validation functions. [`reports.py`](reports.py) uses `build_preparation_checklist()` to format the export. |
+| Lists and dictionaries | `check_duplicate_ids()` in `checks.py` groups record rows by ID in a dictionary and returns findings for display. `build_preparation_checklist()` builds its output from a list of lines. |
+| Loops and conditionals | `check_invalid_numeric_values()` in `checks.py` iterates through selected columns and records invalid entries. `main()` displays different messages based on the selected checks and their results. |
+| File handling and exceptions | `main()` in `app.py` reads uploaded CSV files with pandas, handles common read errors, and stops with a message when the file contains no data rows. |
 
-The developer reported successfully launching the application and loading the sample with 120 rows and six columns.
+## Testing and evaluation
 
-A separate inspection confirmed the baseline dataset's counts and absence of missing values. Controlled browser testing of deliberately missing target labels is the next step.
+The [test results](docs/test_results.md) record the inputs, expected findings, observed browser behavior, and tested revisions. The tests cover clean data, planted issues, class-distribution edge cases, and whether results refresh when files or selections change. The log also records the checklist export and fresh-clone startup checks.
 
-## Evaluation Plan
+Developer verification on two additional synthetic datasets produced the expected findings. During the [peer feedback checkpoint](docs/peer_feedback.md), a tester suggested making the workflow easier to navigate. That led to a short usage guide, numbered sections, and guidance on selecting a target.
 
-Primary measures are dataset review time and detection of known issues. False alarms will also be recorded; understanding of explanations may be evaluated if time allows.
+These checks show how the app behaved on the tested cases. A timed comparison with manual review was deferred, so review-time savings, participant detection rates, and participant false alarms remain unmeasured.
 
-Evaluation will use synthetic datasets and predefined answer keys. Performance targets remain unmeasured.
+## Limitations
 
-## Current Limitations
+- Findings reflect the CSV values as parsed by pandas and the columns selected by the user. Confirm that an ID is meant to be unique for the dataset before acting on a repeated-ID finding.
+- Record references use the position of parsed records and count the header as row 1. Blank lines and multiline fields can make these references differ from physical file line numbers.
+- The class distribution describes the labels present in the file. Whether a class has enough examples depends on the modeling task and evaluation plan.
+- Treat the checklist as a starting point for human review. Review and correct values separately before training a model.
 
-- Only missing-target-label validation is implemented.
-- The target selector initially defaults to the first column; users must choose the intended target.
-- Missing-label detection uses pandas' parsed missing values. Whitespace-only labels require further testing and a defined policy.
-- Record references use the parsed row position plus two, counting the header as row one. They may differ from physical file line numbers when blank lines or multiline fields occur.
-- The application does not train models, automatically clean data, or export reports yet.
+## AI assistance
 
-## Development Workflow
-
-Complete a focused change, test it, review the diff, stage relevant files, commit, and push. Use feature branches and pull requests for feature development, with merged work maintained on `main`.
-
-## AI Assistance
-
-ChatGPT and GitHub Copilot are coding assistants. Their suggestions require review and verification.
-
-Meaningful assistance, accepted or modified suggestions, and verification activities are recorded in `docs/work_log.md`.
-
-## Next Milestone
-
-Create a controlled missing-label fixture and answer key, verify the findings in the browser, and record actual test results before adding further validation.
+ChatGPT assisted with project planning, code suggestions, troubleshooting, test design, and documentation drafts. I reviewed and adapted the suggestions, ran the app and browser tests, and recorded what I observed. The [AI work log](docs/work_log.md) describes the assistance and how I checked the results.
