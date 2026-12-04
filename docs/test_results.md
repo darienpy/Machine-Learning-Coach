@@ -146,3 +146,9 @@ Both datasets contained 124 fictional records and six columns. Each included mis
 
 These checks verified the app’s findings on both synthetic datasets. The participant comparison was deferred because no participants were available. Review-time savings, participant detection rates, and participant false alarms remain unmeasured.
 
+## Fresh Clone Verification
+
+**Tested commit:** `4214b82`  
+**Environment:** macOS, Python 3.14.7, fresh `.venv`
+
+I cloned the published repository into a temporary folder, created a new virtual environment, ran `python -m pip install -r requirements.txt`, and launched the app with `python -m streamlit run app.py`. The Streamlit interface opened in the browser and appeared as expected.
